@@ -1,4 +1,4 @@
-# =====================================================================
+﻿# =====================================================================
 # 1. 通用环境配置 (适用于交互式和非交互式)
 # =====================================================================
 $Env:LESSCHARSET = "utf-8"
@@ -235,4 +235,29 @@ Set-PSReadLineKeyHandler -Key Tab -BriefDescription "ExpandHistoryOrTabComplete"
 Set-PSReadLineKeyHandler -Key Enter -BriefDescription "ExpandHistoryOnEnter" -ScriptBlock {
     $null = Expand-HistoryToken
     [Microsoft.PowerShell.PSConsoleReadLine]::AcceptLine()
+}
+
+# ==========================================
+# Tab 路径补全使用正斜杠 (/) 替代反斜杠 (\)
+# ==========================================
+if (-not $global:_OrigTabExpansion2) { $global:_OrigTabExpansion2 = $function:TabExpansion2 }
+function TabExpansion2 {
+    $res = & $global:_OrigTabExpansion2 @args
+    for ($i = 0; $i -lt $res.CompletionMatches.Count; $i++) {
+        $m = $res.CompletionMatches[$i]
+        if ($m.ResultType -in 'ProviderContainer', 'ProviderItem') {
+            $text = $m.CompletionText -replace '\\', '/'
+            $type = $m.ResultType
+            if ($type -eq 'ProviderContainer') {
+                if ($text -notmatch '/[''"]?$') {
+                    $text = if ($text -match '[''"]$') { $text.Insert($text.Length - 1, '/') } else { "$text/" }
+                }
+                $type = 'ProviderItem'
+            }
+            $res.CompletionMatches[$i] = [System.Management.Automation.CompletionResult]::new(
+                $text, $m.ListItemText, $type, $m.ToolTip
+            )
+        }
+    }
+    $res
 }
