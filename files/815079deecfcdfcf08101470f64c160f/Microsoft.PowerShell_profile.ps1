@@ -39,6 +39,88 @@ function cmake {
 }
 function cmake.exe { cmake @args }
 
+# ssh-copy-id 包装函数 (支持自动发现 ~/.ssh/*.pub、-i 指定公钥及透传 ssh 参数)
+function ssh-copy-id {
+    $identityFile = $null
+    $sshArgs = [System.Collections.Generic.List[string]]::new()
+
+    for ($idx = 0; $idx -lt $args.Count; $idx++) {
+        $arg = [string]$args[$idx]
+        if ($arg -eq '-i' -and ($idx + 1) -lt $args.Count) {
+            $identityFile = [string]$args[++$idx]
+        } elseif ($arg -in '-h', '--help') {
+            Write-Output "Usage: ssh-copy-id [-i identity_file] [ssh_options] [user@]hostname"
+            return
+        } else {
+            $sshArgs.Add($arg)
+        }
+    }
+
+    if ($sshArgs.Count -eq 0) {
+        Write-Error "Usage: ssh-copy-id [-i identity_file] [ssh_options] [user@]hostname"
+        return
+    }
+
+    $sshDir = Join-Path $HOME '.ssh'
+    if ($identityFile) {
+        $candidates = [System.Collections.Generic.List[string]]::new()
+        $isRooted = [System.IO.Path]::IsPathRooted($identityFile)
+        if ($identityFile.EndsWith('.pub', [StringComparison]::OrdinalIgnoreCase)) {
+            $candidates.Add($identityFile)
+            if (-not $isRooted) { $candidates.Add((Join-Path $sshDir $identityFile)) }
+        } else {
+            $candidates.Add("$identityFile.pub")
+            if (-not $isRooted) { $candidates.Add((Join-Path $sshDir "$identityFile.pub")) }
+            $candidates.Add($identityFile)
+            if (-not $isRooted) { $candidates.Add((Join-Path $sshDir $identityFile)) }
+        }
+        $identityFile = $candidates | Where-Object { Test-Path $_ -PathType Leaf } | Select-Object -First 1
+    } else {
+        $priority = @('id_ed25519.pub', 'id_rsa.pub', 'id_ecdsa.pub', 'id_dsa.pub')
+        $pubFiles = @(
+            Get-ChildItem -Path $sshDir -Filter '*.pub' -File -ErrorAction SilentlyContinue |
+                Sort-Object @{ Expression = { $i = [array]::IndexOf($priority, $_.Name); if ($i -ge 0) { $i } else { $priority.Count } } }, Name
+        )
+        if ($pubFiles.Count -eq 1) {
+            $identityFile = $pubFiles[0].FullName
+        } elseif ($pubFiles.Count -gt 1) {
+            Write-Host "检测到多个公钥文件，请选择要使用的公钥：" -ForegroundColor Cyan
+            for ($i = 0; $i -lt $pubFiles.Count; $i++) {
+                Write-Host "  [$($i + 1)] $($pubFiles[$i].Name)"
+            }
+            $choice = Read-Host "输入编号 (1-$($pubFiles.Count)，默认 1)"
+            if ([string]::IsNullOrWhiteSpace($choice)) { $choice = '1' }
+            $parsed = 0
+            if (-not [int]::TryParse($choice, [ref]$parsed) -or $parsed -lt 1 -or $parsed -gt $pubFiles.Count) {
+                Write-Error "无效选择: $choice"
+                return
+            }
+            $identityFile = $pubFiles[$parsed - 1].FullName
+        }
+    }
+
+    if (-not $identityFile -or -not (Test-Path $identityFile -PathType Leaf)) {
+        Write-Error "未找到公钥文件，请先使用 ssh-keygen 生成，或用 -i 指定公钥路径。"
+        return
+    }
+
+    $pubKey = (Get-Content -Raw -Path $identityFile).Trim()
+    if (-not $pubKey) {
+        Write-Error "公钥文件为空: $identityFile"
+        return
+    }
+    if ($pubKey -match 'PRIVATE KEY') {
+        Write-Error "拒绝上传私钥文件: $identityFile，请指定对应的 .pub 公钥文件。"
+        return
+    }
+
+    $remoteCmd = "mkdir -p ~/.ssh && chmod 700 ~/.ssh && tr -d '\r' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+    $pubKey | & ssh @sshArgs $remoteCmd
+    if ($LASTEXITCODE -eq 0) {
+        Write-Host "已成功将公钥 ($identityFile) 添加到目标主机。" -ForegroundColor Green
+    }
+}
+
 
 
 # =====================================================================
