@@ -414,7 +414,7 @@ return {
 			vim.g.barbar_auto_setup = false
 		end,
 		opts = {},
-		version = "^1.0.0", -- optional: only update when a new 1.x version is released
+		commit = "337ecfadb8bf005050990bf2f624dc4fc828dabd", -- Neovim 0.13 support; not yet tagged
 	},
 	{ "simeji/winresizer" },
 	{
