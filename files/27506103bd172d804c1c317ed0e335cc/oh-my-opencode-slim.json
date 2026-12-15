@@ -4,7 +4,7 @@
     "presets": {
         "openai": {
             "orchestrator": {
-                "model": "openai/gpt-6.2-sol-fast",
+                "model": "openai/gpt-6.3-astra-fast",
                 "variant": "medium",
                 "skills": [
                     "*"
@@ -15,15 +15,15 @@
                 ]
             },
             "oracle": {
-                "model": "openai/gpt-6-astra-fast",
-                "variant": "high",
+                "model": "openai/gpt-6.3-astra-fast",
+                "variant": "xhigh",
                 "skills": [
                     "simplify"
                 ],
                 "mcps": []
             },
             "librarian": {
-                "model": "openai/gpt-6.1-terra-fast",
+                "model": "openai/gpt-6.3-astra-fast",
                 "variant": "low",
                 "skills": [],
                 "mcps": [
@@ -33,19 +33,19 @@
                 ]
             },
             "explorer": {
-                "model": "openai/gpt-6.1-terra-fast",
+                "model": "openai/gpt-6.3-astra-fast",
                 "variant": "low",
                 "skills": [],
                 "mcps": []
             },
             "designer": {
-                "model": "openai/gpt-6.2-sol-fast",
+                "model": "openai/gpt-6.3-astra-fast",
                 "variant": "medium",
                 "skills": [],
                 "mcps": []
             },
             "fixer": {
-                "model": "openai/gpt-6.1-terra-fast",
+                "model": "openai/gpt-6.3-astra-fast",
                 "variant": "high",
                 "skills": [],
                 "mcps": []
