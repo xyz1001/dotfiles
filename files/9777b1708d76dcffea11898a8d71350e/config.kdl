@@ -1,0 +1,122 @@
+// Zellij 跨平台迁移配置 (基于 ~/.tmux.conf)
+// 适用平台: Linux (zsh) & Windows (Windows Terminal + PowerShell)
+// 配置路径:
+//   - Linux/macOS: ~/.config/zellij/config.kdl
+//   - Windows:     %USERPROFILE%\.config\zellij\config.kdl (或 %APPDATA%\Zellij\config\config.kdl)
+
+// ============================================================================
+// 1. 主题与外观 (对应 tmuxcolor-tokyonight-night.conf & 极简底部标签栏)
+// ============================================================================
+theme "tokyo-night-dark"
+
+// 使用 compact 布局：标签栏放到最底部，且去掉下方多余的按键提示栏
+default_layout "compact"
+
+// 简化 UI 边框与提示（可选：熟悉快捷键后可设为 true 节省空间）
+simplified_ui false
+pane_frames true
+
+// ============================================================================
+// 2. 跨平台 Shell 设置 (对应 default-shell)
+// ============================================================================
+// 为了让同一份 config.kdl 在 Linux 和 Windows 间直接同步：
+// 建议不在此处硬编码绝对路径（Linux 会自动读取 $SHELL，即 zsh）。
+// 在 Windows 下：
+//   方案 A: 取消下方注释，强制使用 PowerShell 7 (pwsh) 或 Windows PowerShell (powershell)
+//   default_shell "pwsh"
+//   方案 B: 保持此处注释，在 Windows Terminal 的 Profile 命令行中启动:
+//           zellij options --default-shell pwsh
+
+// ============================================================================
+// 3. 基础行为与缓冲区 (对应 mouse / history-limit / tmux-yank)
+// ============================================================================
+mouse_mode true
+scroll_buffer_size 50000
+
+// 鼠标选中即复制到系统剪贴板 (替代 tmux-yank 的基础体验)
+copy_on_select true
+// 若在 Windows Terminal / SSH 下剪贴板同步异常，可改为 "osc52"
+copy_clipboard "system"
+
+// 会话持久化与自动恢复
+session_serialization true
+serialize_pane_viewport true
+
+// 指定滚动历史编辑器（跨平台统一使用 nvim，避免 Windows 未设置 $EDITOR 时无法按 e 打开）
+scrollback_editor "nvim"
+
+// ============================================================================
+// 4. 快捷键映射 (模拟 tmux prefix: Ctrl+a + Ctrl+hjkl 切分屏)
+// ============================================================================
+keybinds {
+    // 解除 Zellij 默认占用的 Ctrl 系列快捷键（包括 Ctrl+o / Ctrl+p / Ctrl+s / Ctrl+t / Ctrl+n / Ctrl+h / Ctrl+q / Ctrl+g / Ctrl+b）
+    // 避免拦截 Vim / Shell / 终端常用按键
+    shared_except "locked" {
+        unbind "Ctrl b" "Ctrl g" "Ctrl h" "Ctrl n" "Ctrl o" "Ctrl p" "Ctrl q" "Ctrl s" "Ctrl t"
+    }
+
+    // Normal 模式下：Ctrl+a 作为前缀，Ctrl+hjkl 直接切换分屏焦点（对应 vim-tmux-navigator）
+    normal {
+        bind "Ctrl a" { SwitchToMode "Tmux"; }
+        bind "Ctrl h" { MoveFocus "Left"; }
+        bind "Ctrl j" { MoveFocus "Down"; }
+        bind "Ctrl k" { MoveFocus "Up"; }
+        bind "Ctrl l" { MoveFocus "Right"; }
+    }
+
+    // 对应 tmux.conf 中的 prefix + <key> 操作
+    tmux {
+        // 退出 Tmux 模式返回 Normal
+        bind "Esc" "Enter" "Space" "q" { SwitchToMode "Normal"; }
+
+        // bind C-a send-prefix (向终端内程序发送真实的 Ctrl+a，如跳到行首)
+        bind "Ctrl a" { Write 1; SwitchToMode "Normal"; }
+
+        // 新建标签页: bind-key c new-window
+        bind "c" { NewTab; SwitchToMode "Normal"; }
+
+        // 分屏:
+        // bind-key v split-window -h (左右分屏)
+        // bind-key s split-window -v (上下分屏)
+        bind "v" { NewPane "Right"; SwitchToMode "Normal"; }
+        bind "s" { NewPane "Down"; SwitchToMode "Normal"; }
+
+        // 切换标签页: bind -r C-h / C-l (切换后自动回到 Normal，避免再次按 Ctrl+a 时误输入 ^A)
+        bind "Ctrl h" { GoToPreviousTab; SwitchToMode "Normal"; }
+        bind "Ctrl l" { GoToNextTab; SwitchToMode "Normal"; }
+
+        // 调整面板大小: bind -r H/J/K/L (保留在 tmux 模式以便连续调整，按 Esc/Enter 退出)
+        bind "H" { Resize "Increase Left"; }
+        bind "J" { Resize "Increase Down"; }
+        bind "K" { Resize "Increase Up"; }
+        bind "L" { Resize "Increase Right"; }
+
+        // 方向移动焦点 (兼容 prefix + hjkl)
+        bind "h" { MoveFocus "Left"; SwitchToMode "Normal"; }
+        bind "j" { MoveFocus "Down"; SwitchToMode "Normal"; }
+        bind "k" { MoveFocus "Up"; SwitchToMode "Normal"; }
+        bind "l" { MoveFocus "Right"; SwitchToMode "Normal"; }
+
+        // 复制/滚动模式: bind ^v copy-mode
+        bind "Ctrl v" { SwitchToMode "Scroll"; }
+
+        // 常用会话管理
+        bind "d" { Detach; }
+        bind "x" { CloseFocus; SwitchToMode "Normal"; }
+        bind "z" { ToggleFocusFullscreen; SwitchToMode "Normal"; }
+    }
+
+    // 滚动/搜索模式 (对应 setw -g mode-keys vi)
+    scroll {
+        bind "Esc" "q" { SwitchToMode "Normal"; }
+        bind "j" "Down" { ScrollDown; }
+        bind "k" "Up" { ScrollUp; }
+        bind "Ctrl d" { HalfPageScrollDown; }
+        bind "Ctrl u" { HalfPageScrollUp; }
+        bind "g" { ScrollToTop; }
+        bind "G" { ScrollToBottom; }
+        bind "/" { SwitchToMode "EnterSearch"; SearchInput 0; }
+        // 按 e 直接用 $EDITOR (如 vim/nvim) 打开全部历史记录进行 v/y 复制
+        bind "e" { EditScrollback; SwitchToMode "Normal"; }
+    }
+}

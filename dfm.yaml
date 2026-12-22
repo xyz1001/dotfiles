@@ -279,6 +279,13 @@ dotfiles:
   815079deecfcdfcf08101470f64c160f/Microsoft.PowerShell_profile.ps1:
     windows:
       path: ~/Documents/Powershell/Microsoft.PowerShell_profile.ps1
+  9777b1708d76dcffea11898a8d71350e/config.kdl:
+    darwin:
+      path: ~/.config/zellij/config.kdl
+    linux:
+      path: ~/.config/zellij/config.kdl
+    windows:
+      path: ~/AppData/Roaming/Zellij/config/config.kdl
   b5c52b9392820fc3b09c4cf8f3242539/config.toml:
     android:
       path: ~/.codex/config.toml
