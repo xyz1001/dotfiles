@@ -120,3 +120,4 @@ keybinds {
         bind "e" { EditScrollback; SwitchToMode "Normal"; }
     }
 }
+show_startup_tips false

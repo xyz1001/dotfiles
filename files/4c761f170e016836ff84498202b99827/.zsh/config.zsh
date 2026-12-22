@@ -106,3 +106,11 @@ if [[ -n "$CONTAINER_ID" ]]; then
     unset TMUX
     PROMPT="${CONTAINER_ID}:$PROMPT"
 fi
+
+# 在 Zellij 内模拟 tmux 标题行为：仅使用短目录名或短命令名（忽略完整命令行参数），避免标签名过长
+if [[ -n "$ZELLIJ" ]]; then
+    function title {
+        setopt localoptions nopromptsubst
+        print -Pn "\e]2;${1:q}\a"
+    }
+fi
