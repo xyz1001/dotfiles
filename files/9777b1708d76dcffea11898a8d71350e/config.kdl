@@ -64,6 +64,11 @@ keybinds {
         bind "Ctrl l" { MoveFocus "Right"; }
     }
 
+    // Locked 模式下（如 Neovim 聚焦时自动锁定）：仍保留 Ctrl+a 前缀，放行 Ctrl+hjkl 给 Neovim
+    locked {
+        bind "Ctrl a" { SwitchToMode "Tmux"; }
+    }
+
     // 对应 tmux.conf 中的 prefix + <key> 操作
     tmux {
         // 退出 Tmux 模式返回 Normal
@@ -121,3 +126,12 @@ keybinds {
     }
 }
 show_startup_tips false
+
+// 自动锁定插件：聚焦 nvim/vim 时自动进入 locked 模式，切出后自动恢复 normal 模式
+plugins {
+    autolock location="https://github.com/fresh2dev/zellij-autolock/releases/latest/download/zellij-autolock.wasm"
+}
+
+load_plugins {
+    autolock
+}

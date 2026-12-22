@@ -60,7 +60,7 @@ vim.keymap.set("v", "<C-y>", '"+y', { desc = "复制到系统剪贴板" })
 vim.keymap.set("t", "<c-a>", "<c-\\><c-n>", { desc = "终端模式退出" })
 -- 禁止*搜索自动跳至下一个
 vim.keymap.set("n", "*", "*``", { desc = "搜索当前单词(不移动光标)" })
-if not vim.env.TMUX then
+if not vim.env.TMUX and not vim.env.ZELLIJ then
 	vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "跳转到下方窗口" })
 	vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "跳转到上方窗口" })
 	vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "跳转到左侧窗口" })

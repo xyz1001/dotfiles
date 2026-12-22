@@ -273,6 +273,19 @@ return {
 		},
 	},
 	{
+		"swaits/zellij-nav.nvim",
+		lazy = true,
+		event = "VeryLazy",
+		cond = vim.env.ZELLIJ ~= nil,
+		keys = {
+			{ "<c-h>", "<cmd>ZellijNavigateLeft<cr>", silent = true, desc = "zellij 左窗口" },
+			{ "<c-j>", "<cmd>ZellijNavigateDown<cr>", silent = true, desc = "zellij 下窗口" },
+			{ "<c-k>", "<cmd>ZellijNavigateUp<cr>", silent = true, desc = "zellij 上窗口" },
+			{ "<c-l>", "<cmd>ZellijNavigateRight<cr>", silent = true, desc = "zellij 右窗口" },
+		},
+		opts = {},
+	},
+	{
 		"rhysd/committia.vim",
 		ft = "gitcommit",
 		init = function()
