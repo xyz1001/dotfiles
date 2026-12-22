@@ -40,7 +40,7 @@ return {
 			vim.g.floaterm_autoinsert = 1
 			vim.g.floaterm_keymap_toggle = "<c-t>"
 
-			-- Disable Tmux Navigator bindings in floaterm to allow native key usage
+			-- Disable navigator bindings in floaterm to allow native key usage
 			vim.api.nvim_create_autocmd("FileType", {
 				pattern = "floaterm",
 				callback = function(event)
@@ -251,26 +251,6 @@ return {
 			"tyru/open-browser.vim",
 		},
 		cmd = { "PlantumlOpen", "PlantumlToggle" },
-	},
-	{
-		"christoomey/vim-tmux-navigator",
-		lazy = false,
-		enabled = vim.fn.has("unix") ~= 0,
-		cond = vim.env.TMUX ~= nil,
-		cmd = {
-			"TmuxNavigateLeft",
-			"TmuxNavigateDown",
-			"TmuxNavigateUp",
-			"TmuxNavigateRight",
-			"TmuxNavigatePrevious",
-		},
-		keys = {
-			{ "<c-h>", "<cmd><C-U>TmuxNavigateLeft<cr>", desc = "tmux 左窗口" },
-			{ "<c-j>", "<cmd><C-U>TmuxNavigateDown<cr>", desc = "tmux 下窗口" },
-			{ "<c-k>", "<cmd><C-U>TmuxNavigateUp<cr>", desc = "tmux 上窗口" },
-			{ "<c-l>", "<cmd><C-U>TmuxNavigateRight<cr>", desc = "tmux 右窗口" },
-			{ "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>", desc = "tmux 上个窗口" },
-		},
 	},
 	{
 		"swaits/zellij-nav.nvim",
