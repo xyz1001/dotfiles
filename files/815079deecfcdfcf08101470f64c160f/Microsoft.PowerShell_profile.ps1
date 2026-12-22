@@ -162,6 +162,49 @@ Import-Module posh-git -ArgumentList $false,$false,$true  # EnableProxyFunctionE
 
 # Prompt state
 $global:_isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+$global:_zellijProcName = [System.Diagnostics.Process]::GetCurrentProcess().ProcessName
+$global:_zellijExe = (Get-Command zellij -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source)
+
+function Set-ZellijTitle {
+    param([string]$Title)
+    if ([string]::IsNullOrWhiteSpace($Title)) { return }
+    [Console]::Write("`e]0;$Title`a")
+    if ($env:ZELLIJ -and $global:_zellijExe -and $global:_lastZellijTabTitle -ne $Title) {
+        $global:_lastZellijTabTitle = $Title
+        try {
+            $psi = [System.Diagnostics.ProcessStartInfo]::new($global:_zellijExe)
+            $psi.ArgumentList.Add('action')
+            $psi.ArgumentList.Add('rename-tab')
+            $psi.ArgumentList.Add($Title)
+            $psi.UseShellExecute = $false
+            $psi.CreateNoWindow = $true
+            $psi.RedirectStandardOutput = $true
+            $psi.RedirectStandardError = $true
+            $null = [System.Diagnostics.Process]::Start($psi)
+        } catch {}
+    }
+}
+
+function Get-CommandTitleFromLine {
+    param([string]$Line)
+    if ([string]::IsNullOrWhiteSpace($Line)) { return $null }
+    $errors = $null
+    $tokens = [System.Management.Automation.PSParser]::Tokenize($Line, [ref]$errors)
+    if (-not $tokens -or $tokens.Count -eq 0) { return $null }
+
+    $idx = 0
+    if ($tokens[0].Type -eq 'Operator' -and $tokens[0].Content -in '&', '.') {
+        $idx = 1
+    }
+    if ($idx -ge $tokens.Count) { return $null }
+
+    $tok = $tokens[$idx]
+    if ($tok.Type -notin 'Command', 'String', 'CommandArgument') { return $null }
+
+    $name = [System.IO.Path]::GetFileNameWithoutExtension($tok.Content)
+    if ([string]::IsNullOrWhiteSpace($name)) { return $null }
+    return $name
+}
 
 # Custom prompt (Agnoster style)
 function prompt {
@@ -198,6 +241,10 @@ function prompt {
         $seg += "`e[$((${gitBg} - 10))m$sep`e[0m"
     } else {
         $seg += "`e[$((${pathBg} - 10))m$sep`e[0m"
+    }
+
+    if ($env:ZELLIJ) {
+        Set-ZellijTitle -Title $global:_zellijProcName
     }
 
     $char = if ($global:_isAdmin) { '#' } else { '$' }
@@ -313,9 +360,18 @@ Set-PSReadLineKeyHandler -Key Tab -BriefDescription "ExpandHistoryOrTabComplete"
     }
 }
 
-# Bind Enter key: expand if !! or !$, then accept line
+# Bind Enter key: expand if !! or !$, update Zellij title to running command, then accept line
 Set-PSReadLineKeyHandler -Key Enter -BriefDescription "ExpandHistoryOnEnter" -ScriptBlock {
     $null = Expand-HistoryToken
+    if ($env:ZELLIJ) {
+        $line = $null
+        $cursor = $null
+        [Microsoft.PowerShell.PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
+        $cmdTitle = Get-CommandTitleFromLine -Line $line
+        if ($cmdTitle) {
+            Set-ZellijTitle -Title $cmdTitle
+        }
+    }
     [Microsoft.PowerShell.PSConsoleReadLine]::AcceptLine()
 }
 
