@@ -43,7 +43,7 @@ session_serialization true
 serialize_pane_viewport true
 
 // 指定滚动历史编辑器（跨平台统一使用 nvim，避免 Windows 未设置 $EDITOR 时无法按 e 打开）
-scrollback_editor "nvim"
+scrollback_editor "nvim -R"
 
 // ============================================================================
 // 4. 快捷键映射 (模拟 tmux prefix: Ctrl+a + Ctrl+hjkl 切分屏)
@@ -121,15 +121,19 @@ keybinds {
         bind "g" { ScrollToTop; }
         bind "G" { ScrollToBottom; }
         bind "/" { SwitchToMode "EnterSearch"; SearchInput 0; }
-        // 按 e 直接用 $EDITOR (如 vim/nvim) 打开全部历史记录进行 v/y 复制
-        bind "e" { EditScrollback; SwitchToMode "Normal"; }
+        // 按 e 或 v 直接用 $EDITOR (如 vim/nvim) 打开全部历史记录进行 v/y 复制
+        bind "e" "v" { EditScrollback; SwitchToMode "Normal"; }
+        // 一键复制上一条命令的完整输出到剪贴板
+        bind "c" { CopyLastCommandOutput; SwitchToMode "Normal"; }
     }
 }
 show_startup_tips false
 
 // 自动锁定插件：聚焦 nvim/vim 时自动进入 locked 模式，切出后自动恢复 normal 模式
 plugins {
-    autolock location="https://github.com/fresh2dev/zellij-autolock/releases/latest/download/zellij-autolock.wasm"
+    autolock location="https://github.com/fresh2dev/zellij-autolock/releases/latest/download/zellij-autolock.wasm" {
+        lock_regex "^n?vim(\\.exe)?$"
+    }
 }
 
 load_plugins {

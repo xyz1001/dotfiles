@@ -126,3 +126,17 @@ vim.api.nvim_create_user_command("Resave", function(opts)
 	vim.cmd("set fenc=" .. enc)
 	vim.cmd("write" .. (opts.bang and "!" or ""))
 end, { bang = true, nargs = "?" })
+
+-- 只读模式（如 nvim -R / Zellij scrollback）下按 q 直接退出
+vim.api.nvim_create_autocmd("BufWinEnter", {
+	desc = "Press q to quit in readonly mode",
+	callback = function(ev)
+		if vim.bo[ev.buf].readonly then
+			vim.keymap.set("n", "q", "<cmd>q!<CR>", {
+				buffer = ev.buf,
+				silent = true,
+				desc = "只读模式下退出",
+			})
+		end
+	end,
+})
