@@ -1,214 +1,18 @@
 {
     "$help": "https://aka.ms/terminal-documentation",
     "$schema": "https://aka.ms/terminal-profiles-schema",
-    "actions":
-    [
-        {
-            "command":
-            {
-                "action": "moveFocus",
-                "direction": "left"
-            },
-            "id": "User.focusPane.left.0"
-        },
-        {
-            "command":
-            {
-                "action": "moveFocus",
-                "direction": "down"
-            },
-            "id": "User.focusPane.down.0"
-        },
-        {
-            "command":
-            {
-                "action": "newTab"
-            },
-            "id": "User.newTab.5DEADB41"
-        },
-        {
-            "command":
-            {
-                "action": "moveFocus",
-                "direction": "up"
-            },
-            "id": "User.focusPane.up.0"
-        },
-        {
-            "command":
-            {
-                "action": "scrollUp"
-            },
-            "id": "User.scrollUp.0"
-        },
-        {
-            "command":
-            {
-                "action": "resizePane",
-                "direction": "right"
-            },
-            "id": "User.resizePane.87C324ED"
-        },
-        {
-            "command":
-            {
-                "action": "moveFocus",
-                "direction": "right"
-            },
-            "id": "User.focusPane.right.0"
-        },
-        {
-            "command": "togglePaneZoom",
-            "id": "User.togglePaneZoom.0"
-        },
-        {
-            "command":
-            {
-                "action": "scrollDown"
-            },
-            "id": "User.scrollDown.0"
-        },
-        {
-            "command":
-            {
-                "action": "splitPane",
-                "split": "right"
-            },
-            "id": "User.splitPane.864CD510"
-        },
-        {
-            "command": "switchSelectionEndpoint",
-            "id": "User.switchSelectionEndpoint.0"
-        },
-        {
-            "command":
-            {
-                "action": "resizePane",
-                "direction": "down"
-            },
-            "id": "User.resizePane.F747588A"
-        },
-        {
-            "command": "find",
-            "id": "User.find"
-        },
-        {
-            "command":
-            {
-                "action": "resizePane",
-                "direction": "left"
-            },
-            "id": "User.resizePane.2A0DA8E0"
-        },
-        {
-            "command":
-            {
-                "action": "resizePane",
-                "direction": "up"
-            },
-            "id": "User.resizePane.6CD791B"
-        },
-        {
-            "command":
-            {
-                "action": "splitPane",
-                "split": "down"
-            },
-            "id": "User.splitPane.D5151347"
-        }
-    ],
+    "actions": [],
     "defaultProfile": "{3debc2de-f113-4648-aeb4-39f5c8562b13}",
     "disableAnimations": true,
     "disabledProfileSources":
     [
         "Windows.Terminal.Azure"
     ],
-    "initialRows": 80,
     "keybindings":
     [
         {
-            "id": "User.focusPane.left.0",
-            "keys": "ctrl+alt+shift+left"
-        },
-        {
-            "id": "User.focusPane.down.0",
-            "keys": "ctrl+alt+shift+down"
-        },
-        {
-            "id": "User.switchSelectionEndpoint.0",
-            "keys": "ctrl+alt+shift+o"
-        },
-        {
-            "id": "User.focusPane.up.0",
-            "keys": "ctrl+alt+shift+up"
-        },
-        {
-            "id": "User.focusPane.right.0",
-            "keys": "ctrl+alt+shift+right"
-        },
-        {
-            "id": "User.togglePaneZoom.0",
-            "keys": "ctrl+alt+z"
-        },
-        {
-            "id": "User.scrollUp.0",
-            "keys": "ctrl+shift+j"
-        },
-        {
-            "id": "User.splitPane.864CD510",
-            "keys": "ctrl+alt+v"
-        },
-        {
-            "id": "User.resizePane.F747588A",
-            "keys": "ctrl+alt+j"
-        },
-        {
-            "id": "User.find",
-            "keys": "ctrl+f"
-        },
-        {
-            "id": "User.newTab.5DEADB41",
-            "keys": "ctrl+shift+c"
-        },
-        {
-            "id": "User.resizePane.2A0DA8E0",
-            "keys": "ctrl+alt+h"
-        },
-        {
-            "id": "User.scrollDown.0",
-            "keys": "ctrl+shift+k"
-        },
-        {
-            "id": null,
-            "keys": "ctrl+k"
-        },
-        {
-            "id": null,
-            "keys": "ctrl+h"
-        },
-        {
-            "id": null,
-            "keys": "ctrl+l"
-        },
-        {
-            "id": null,
-            "keys": "ctrl+j"
-        },
-        {
             "id": null,
             "keys": "f11"
-        },
-        {
-            "id": "User.splitPane.D5151347",
-            "keys": "ctrl+alt+s"
-        },
-        {
-            "id": "User.resizePane.87C324ED",
-            "keys": "ctrl+alt+l"
-        },
-        {
-            "id": "User.resizePane.6CD791B",
-            "keys": "ctrl+alt+k"
         }
     ],
     "launchMode": "maximized",
@@ -229,7 +33,6 @@
                 "face": "FiraCode Nerd Font Mono",
                 "size": 11
             },
-            "historySize": 50001,
             "icon": "none"
         },
         "list":
@@ -240,23 +43,14 @@
                 "icon": "F:\\WSL\\shortcut.ico",
                 "name": "Linux",
                 "pathTranslationStyle": "wsl",
-                "showMarksOnScrollbar": true,
                 "startingDirectory": "~"
             },
             {
-                "colorScheme": "Tokyo Night Storm",
-                "commandline": "pwsh.exe -NoLogo",
-                "font":
-                {
-                    "face": "FiraCode Nerd Font Mono"
-                },
+                "commandline": "zellij options --default-shell pwsh.exe",
                 "guid": "{3debc2de-f113-4648-aeb4-39f5c8562b13}",
                 "icon": "ms-appx:///ProfileIcons/pwsh.png",
                 "name": "PowerShell",
-                "opacity": 100,
-                "showMarksOnScrollbar": true,
-                "startingDirectory": "%USERPROFILE%",
-                "useAcrylic": false
+                "startingDirectory": "%USERPROFILE%"
             },
             {
                 "guid": "{16208362-94fc-5b1f-a491-5b2624d5ab56}",
@@ -278,29 +72,6 @@
     },
     "schemes":
     [
-        {
-            "background": "#002B36",
-            "black": "#002B36",
-            "blue": "#268BD2",
-            "brightBlack": "#667899",
-            "brightBlue": "#839496",
-            "brightCyan": "#93A1A1",
-            "brightGreen": "#586E75",
-            "brightPurple": "#6C71C4",
-            "brightRed": "#CB4B16",
-            "brightWhite": "#FDF6E3",
-            "brightYellow": "#657B83",
-            "cursorColor": "#FFFFFF",
-            "cyan": "#2AA198",
-            "foreground": "#839496",
-            "green": "#859900",
-            "name": "Solarized Dark (modified)",
-            "purple": "#D33682",
-            "red": "#DC322F",
-            "selectionBackground": "#FFFFFF",
-            "white": "#EEE8D5",
-            "yellow": "#B58900"
-        },
         {
             "background": "#24283B",
             "black": "#1D202F",
@@ -325,7 +96,6 @@
             "yellow": "#E0AF68"
         }
     ],
-    "tabSwitcherMode": "disabled",
     "theme": "system",
     "themes": [],
     "useAcrylicInTabRow": true,
