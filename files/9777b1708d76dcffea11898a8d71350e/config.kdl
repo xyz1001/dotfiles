@@ -38,9 +38,9 @@ copy_on_select true
 // 若在 Windows Terminal / SSH 下剪贴板同步异常，可改为 "osc52"
 copy_clipboard "system"
 
-// 会话持久化与自动恢复
-session_serialization true
-serialize_pane_viewport true
+// 会话持久化与自动恢复（关闭磁盘序列化，正常关闭所有 tab 后不保留 EXITED 记录）
+session_serialization false
+serialize_pane_viewport false
 
 // 指定滚动历史编辑器（跨平台统一使用 nvim，避免 Windows 未设置 $EDITOR 时无法按 e 打开）
 scrollback_editor "nvim -R"
