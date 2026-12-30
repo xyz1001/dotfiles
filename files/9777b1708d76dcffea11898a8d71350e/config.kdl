@@ -113,7 +113,7 @@ keybinds {
 
     // 滚动/搜索模式 (对应 setw -g mode-keys vi)
     scroll {
-        bind "Esc" "q" { SwitchToMode "Normal"; }
+        bind "Esc" "q" { ScrollToBottom; SwitchToMode "Normal"; }
         bind "j" "Down" { ScrollDown; }
         bind "k" "Up" { ScrollUp; }
         bind "Ctrl d" { HalfPageScrollDown; }
@@ -125,6 +125,10 @@ keybinds {
         bind "e" "v" { EditScrollback; SwitchToMode "Normal"; }
         // 一键复制上一条命令的完整输出到剪贴板
         bind "c" { CopyLastCommandOutput; SwitchToMode "Normal"; }
+    }
+
+    search {
+        bind "Esc" "q" { ScrollToBottom; SwitchToMode "Normal"; }
     }
 }
 show_startup_tips false
