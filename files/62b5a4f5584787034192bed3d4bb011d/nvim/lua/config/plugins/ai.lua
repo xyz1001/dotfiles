@@ -34,6 +34,17 @@ return {
 		config = function(_, opts)
 			local ai = require("ai-terminals")
 			ai.setup(opts)
+			if vim.env.ZELLIJ then
+				vim.api.nvim_create_autocmd("TermRequest", {
+					group = vim.api.nvim_create_augroup("ZellijProgramStatus", { clear = true }),
+					callback = function(ev)
+						local seq = ev.data.sequence
+						if vim.startswith(seq, "\027]7501;") then
+							vim.api.nvim_ui_send(seq .. ev.data.terminator)
+						end
+					end,
+				})
+			end
 			pcall(require, "ai-terminals.fswatch")
 			pcall(vim.api.nvim_clear_autocmds, { group = "FormatOnExternalChange" })
 
