@@ -31,6 +31,14 @@
         "JENKINS_USERNAME": "{env:JENKINS_USERNAME}",
         "JENKINS_PASSWORD": "{env:JENKINS_PASSWORD}"
       }
+    },
+    "rea": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "rea-agents",
+        "mcp"
+      ]
     }
   },
   "mcp": {

@@ -93,6 +93,18 @@
             "figma": {
                 "type": "remote",
                 "url": "https://mcp.figma.com/mcp"
+            },
+            "rea": {
+                "type": "local",
+                "timeout": {
+                    "startup": 120000
+                },
+                "command": [
+                    "npx",
+                    "-y",
+                    "rea-agents",
+                    "mcp"
+                ]
             }
         }
     },
