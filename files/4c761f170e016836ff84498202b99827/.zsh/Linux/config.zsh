@@ -2,8 +2,7 @@
 #                               export                                #
 #######################################################################
 
-export ANDROID_HOME=$HOME/Android/Sdk
-export ANDROID_NDK_HOME=$HOME/Android/Sdk/ndk/16.1.4479499
+export ANDROID_HOME=/opt/android-sdk
 
 if (( $+commands[ccache] )); then
     export CMAKE_C_COMPILER_LAUNCHER="${commands[ccache]}"
