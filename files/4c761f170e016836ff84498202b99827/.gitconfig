@@ -56,3 +56,5 @@
 
 [includeIf "gitdir:**/cvte/**"]
    path = ~/.gitconfig.work
+[include]
+    path = ~/.gitconfig.local
