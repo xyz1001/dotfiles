@@ -54,6 +54,9 @@
 	smudge = cat
 	required = true
 
+[alias]
+	clean-merged = "!git branch --merged | grep -Ev '(^\\*|main|master)' | xargs -r -n1 sh -c 'git branch -D \"$1\"; git push origin -d \"$1\" || true' _"
+
 [includeIf "gitdir:**/cvte/**"]
    path = ~/.gitconfig.work
 [include]
