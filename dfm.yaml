@@ -210,6 +210,9 @@ dotfiles:
       path: ~/.config/opencode/tui.json
     windows:
       path: ~/.config/opencode/tui.json
+  4d2e5a0220e12f571caf6be67ec64ec3/windows/opencode.windows.json:
+    windows:
+      path: ~/.config/opencode/opencode.windows.json
   627a8fb1b384b9c32dac574fd981c74c/Solarized Dark.colorscheme:
     linux:
       path: ~/.kde4/share/apps/konsole/Solarized Dark.colorscheme

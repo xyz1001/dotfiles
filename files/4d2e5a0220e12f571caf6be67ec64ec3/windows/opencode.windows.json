@@ -1,0 +1,23 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "mcp": {
+        "servers": {
+            "windows-mcp": {
+                "type": "local",
+                "timeout": {
+                    "execution": 10000
+                },
+                "command": [
+                    "uvx",
+                    "windows-mcp@0.8.7",
+                    "serve",
+                    "--transport",
+                    "stdio"
+                ],
+                "environment": {
+                    "ANONYMIZED_TELEMETRY": "false"
+                }
+            }
+        }
+    }
+}

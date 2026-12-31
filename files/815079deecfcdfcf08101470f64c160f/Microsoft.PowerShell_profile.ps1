@@ -19,6 +19,7 @@ if (Test-Path $apiKeyFile) {
 
 $Env:EDITOR="nvim"
 $Env:OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS = "true"
+$Env:OPENCODE_CONFIG = Join-Path $HOME ".config\opencode\opencode.windows.json"
 
 $env:CMAKE_C_COMPILER_LAUNCHER = "ccache"
 $env:CMAKE_CXX_COMPILER_LAUNCHER = "ccache"
